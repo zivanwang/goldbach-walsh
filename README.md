@@ -1,8 +1,22 @@
 # Exact bit independence on Goldbach pairs
 
-[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v110.md)
+[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v111.md)
 
-**Unrefereed research, version 1.10, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+**Unrefereed research, version 1.11, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+
+## Update · v1.11 · Hidden parities and shorter moves
+
+[中文导读](zh-v111.md) · [Finite counterexample, tails and a converse](parity-tails.md) · [The matching proof](subroot.md) · [Growing-degree estimates](digital-model.md) · [Download v1.11](https://github.com/zivanwang/goldbach-walsh/archive/refs/tags/v1.11.zip)
+
+For 24,476 every partition of twelve bits admits a law on at most four genuine prime words that makes each block parity fair. Yet the full set of pairwise fairness requirements has a strict quadratic obstruction. The standalone checker verifies all 4,213,597 partitions, the quadratic and the observed-count tables.
+
+~~~sh
+python -B check_hidden.py
+~~~
+
+Use Python 3.10+ with assertions enabled. No third-party packages are needed for this check.
+
+The research draft gives a sieve bound for extreme parity sums on individual rows and an inverse test using counts on observed positions. A separate analytic argument proposes exact growing-order fairness on most rows at a full dyadic scale. For fixed target order the new common matching changes at most $O(b^{1/4}(\log b)^{3/2})$ bits there. A short-window version gives $o(\sqrt b)$ using the earlier prefix estimate. The analytic claims need independent review and allow exceptional even centers.
 
 ## Update · v1.10 · Adaptive changes and a shared matching
 
@@ -197,6 +211,10 @@ To run the interactive example locally, open [index.html](index.html) in a brows
 把偶数拆成两枚素数，在规定范围内的所有拆法中调整抽样概率。我们研究能否让第一枚素数去掉最低位后的任意指定若干位，都像独立抛硬币那样公平。
 
 研究笔记给出了允许例外的一般论证，独立阶数预先固定，权重接近等权，还可以任意删去一定比例的点。最容易复用的是第 2 页的凸分离引理和第 6 页的奇偶偏差等式。第 8 页给出有限验证的整数判据。论文仍需独立复核，尚未证明对所有偶数成立。
+
+### [追加笔记 v1.11](zh-v111.md)
+
+[真实素数会藏起整组奇偶性吗](zh-v111.md)。穷举 24,476 的全部 421 万多种分组，每组奇偶性都能分别配平，却存在统一二阶独立的障碍。另有逐个偶数的计数检验、比平方根更短的翻位上界和增长阶数研究稿。
 
 ### [追加笔记 v1.10](zh-v110.md)
 
