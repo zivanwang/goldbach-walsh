@@ -1,8 +1,24 @@
 # Exact bit independence on Goldbach pairs
 
-[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v18.md)
+[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v19.md)
 
-**Unrefereed research, version 1.8, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+**Unrefereed research, version 1.9, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+
+## Update · v1.9 · From three prime factors to one
+
+[中文导读](zh-v19.md) · [Fixed flips and negative regions](transport.md) · [Finite checks](transport-data.md) · [Signed permutations in short windows](permutations.md) · [Download v1.9](https://github.com/zivanwang/goldbach-walsh/archive/refs/tags/v1.9.zip)
+
+At 4,194,308, flipping the bottom three bits of the first prime after removing its final 1 transports an exactly pairwise fair law on 490 words with three-factor complements to a law on genuine prime pairs. Both the number of flips and the maximum movement of 14 are optimal among fixed bit masks. An unbounded family using that same short rule would imply infinitely many twin primes. The more flexible asymptotic argument uses coordinate permutations, allows exceptional centers and needs independent review.
+
+At 24,476 the entire three-factor layer succeeds at order two and the prime-pair layer fails. We certify all 49,455 two-addition verdicts and a lower bound of 24 three-factor words in every strictly separating quadratic's negative set.
+
+~~~sh
+python -B check_bridges.py 4194308 --draw 6
+python -B check_bridges.py
+python -B check_holes.py
+~~~
+
+The programs require Python 3.10+ and NumPy with assertions enabled. They check the finite claims independently of the asymptotic argument.
 
 ## Update · v1.8 · Factor-count parity and low-order bits
 
@@ -166,6 +182,10 @@ To run the interactive example locally, open [index.html](index.html) in a brows
 把偶数拆成两枚素数，在规定范围内的所有拆法中调整抽样概率。我们研究能否让第一枚素数去掉最低位后的任意指定若干位，都像独立抛硬币那样公平。
 
 研究笔记给出了允许例外的一般论证，独立阶数预先固定，权重接近等权，还可以任意删去一定比例的点。最容易复用的是第 2 页的凸分离引理和第 6 页的奇偶偏差等式。第 8 页给出有限验证的整数判据。论文仍需独立复核，尚未证明对所有偶数成立。
+
+### [追加笔记 v1.9](zh-v19.md)
+
+[从三个素因子到一个](zh-v19.md)。六个中心的固定翻位规则能把三因子分解变成双素数分解，并保持两位独立。另有负值区域的统一下界和短区间内的推广研究稿。
 
 ### [追加笔记 v1.8](zh-v18.md)
 
