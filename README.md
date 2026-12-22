@@ -1,8 +1,23 @@
 # Exact bit independence on Goldbach pairs
 
-[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v12.md)
+[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v13.md)
 
-**Unrefereed research, version 1.2, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+**Unrefereed research, version 1.3, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+
+## Update · v1.3 · Every sufficiently large even target with one relaxation
+
+[Prime plus almost prime](sieve.md) · [The transfer argument](transfer.md) · [Exact repair costs](repair.md) · [中文导读](zh-v13.md) · [Download v1.3](https://github.com/zivanwang/goldbach-walsh/archive/refs/tags/v1.3.zip)
+
+For each fixed $t$ we give an argument for exact joint uniformity on every $t$ bits at **every sufficiently large even target**, keeping the first summand prime and allowing at most four prime factors in the second. We require each such factor to be at least $n^{33/400}$. Positive rational weights can have largest-to-smallest ratio below three, even after arbitrary deletions of a small fixed fraction. The proof has no effective threshold and allows composite second summands. It needs independent review.
+
+A separate result transfers two-sided comparisons on polynomial squares to positive-part tests on Boolean cubes. The finite study asks how little composite probability suffices at two genuinely obstructed targets. At 268,904 the exact minimum is about 1.32985% if only semiprimes may be added.
+
+~~~sh
+python -B check_margins.py
+python -B check_repair.py
+~~~
+
+The first test checks numerical constants using rational arithmetic. The second checks six optimal distributions and their lower bounds with NumPy and Python integers. These tests do not verify the asymptotic proof.
 
 ## Update · v1.2 · When every equation matters
 
@@ -74,6 +89,10 @@ To run the interactive example locally, open [index.html](index.html) in a brows
 把偶数拆成两枚素数，在规定范围内的所有拆法中调整抽样概率。我们研究能否让第一枚素数去掉最低位后的任意指定若干位，都像独立抛硬币那样公平。
 
 研究笔记给出了允许例外的一般论证，独立阶数预先固定，权重接近等权，还可以任意删去一定比例的点。最容易复用的是第 2 页的凸分离引理和第 6 页的奇偶偏差等式。第 8 页给出有限验证的整数判据。论文仍需独立复核，尚未证明对所有偶数成立。
+
+### [追加笔记 v1.3](zh-v13.md)
+
+保留第一枚素数，允许第二个加数有至多四个素因子，每个因子都有明确的下限。笔记给出针对每个充分大偶数的固定阶独立论证，并推导真素数对若失败会留下什么迹象。另有六组最低合数概率的精确证书。详见[中文说明](zh-v13.md)。
 
 ### [追加笔记 v1.2](zh-v12.md)
 
