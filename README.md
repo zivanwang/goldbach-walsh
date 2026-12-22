@@ -1,8 +1,24 @@
 # Exact bit independence on Goldbach pairs
 
-[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v113.md)
+[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v114.md)
 
-**Unrefereed research, version 1.13, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+**Unrefereed research, version 1.14, 23 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+
+## Update · v1.14 · When one extra point fails
+
+[中文导读](zh-v114.md) · [Sharp single-point classification](single-band.md) · [The modulus-three obstruction](modulo-three.md) · [Two linked prime rows](neighbors84.md) · [Download v1.14](https://github.com/zivanwang/goldbach-walsh/archive/refs/tags/v1.14.zip)
+
+For a family of minimally infeasible bands on $h^2+1$ bits, $h\ge3$, four-wise uniformity guarantees a useful point except when $3(h^2+2)$ is square. The exceptions require five-wise uniformity. At 26 bits the sharp probability at order five is $1/4284$.
+
+On the deliberately filtered row at 570,570, the loss of exactly 21 potential single repairs across the entire cube is explained by removing multiples of three from the old band. Two of those candidates are genuine prime labels. Each fails alone and the pair succeeds. A second optimal construction uses three scaled prime pairs from 190,190, with composite summands after scaling. Separately, two disjoint populations at the center and at symmetric displacements admit identical moments through order four. The full center already admits fairness.
+
+~~~sh
+python -B check_band_transfer.py
+python -B check_cross_row.py
+python -B check_congruence.py
+~~~
+
+Use Python 3.10+ with assertions enabled. The last two scripts need NumPy. The last script includes all 131,072 words and the verification of the exact displacement radius 84. Keep check_graph.py from the same directory.
 
 ## Update · v1.13 · Can one extra point restore fairness?
 
@@ -243,6 +259,10 @@ To run the interactive example locally, open [index.html](index.html) in a brows
 把偶数拆成两枚素数，在规定范围内的所有拆法中调整抽样概率。我们研究能否让第一枚素数去掉最低位后的任意指定若干位，都像独立抛硬币那样公平。
 
 研究笔记给出了允许例外的一般论证，独立阶数预先固定，权重接近等权，还可以任意删去一定比例的点。最容易复用的是第 2 页的凸分离引理和第 6 页的奇偶偏差等式。第 8 页给出有限验证的整数判据。论文仍需独立复核，尚未证明对所有偶数成立。
+
+### [追加笔记 v1.14](zh-v114.md)
+
+[两个单独无效的素数，放在一起就够了](zh-v114.md)。三对来自 190,190 的素数对能精确解释 570,570 上一处模 3 障碍的代价。另有单点修复的一般分类、无穷多个需要五位公平的例外，以及半径 84 时中心与邻居的两批不相交起点。
 
 ### [追加笔记 v1.13](zh-v113.md)
 
