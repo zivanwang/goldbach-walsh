@@ -1,8 +1,24 @@
 # Exact bit independence on Goldbach pairs
 
-[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v16.md)
+[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v17.md)
 
-**Unrefereed research, version 1.6, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+**Unrefereed research, version 1.7, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+
+## Update · v1.7 · A prime and a two-factor allowance
+
+[Main argument](chen.md) · [Restricted distribution estimates](dense.md) · [Reverse implication and finite cases](parity.md) · [中文导读](zh-v17.md) · [Download v1.7](https://github.com/zivanwang/goldbach-walsh/archive/refs/tags/v1.7.zip)
+
+We propose an argument for simultaneous exact bit laws at all sufficiently large even centers when the second summand can also be a product of two distinct primes with size restrictions. In this setting, failure on the true primes would imply a strong preference for composite complements under a bounded-degree square weight. The analytic argument, including the use of restricted sieve remainders, needs independent review.
+
+At 24,476 exactly two extra words are necessary and sufficient for order two. At 19,898 and 20,432 both the true and extended support sizes agree, yet the true order-two verdicts differ. These finite results use integer certificates and do not depend on the asymptotic argument.
+
+~~~sh
+python -B check_chen_constants.py
+python -B check_two_repairs.py
+python -B check_prime_share.py
+~~~
+
+Use Python 3.10+ with assertions enabled. Only the third command requires NumPy. These tests check constants and finite examples.
 
 ## Update · v1.6 · Dense neighbors and an empty negative region
 
@@ -134,6 +150,10 @@ To run the interactive example locally, open [index.html](index.html) in a brows
 把偶数拆成两枚素数，在规定范围内的所有拆法中调整抽样概率。我们研究能否让第一枚素数去掉最低位后的任意指定若干位，都像独立抛硬币那样公平。
 
 研究笔记给出了允许例外的一般论证，独立阶数预先固定，权重接近等权，还可以任意删去一定比例的点。最容易复用的是第 2 页的凸分离引理和第 6 页的奇偶偏差等式。第 8 页给出有限验证的整数判据。论文仍需独立复核，尚未证明对所有偶数成立。
+
+### [追加笔记 v1.7](zh-v17.md)
+
+[从四个素因子压到两个的证明稿](zh-v17.md)。反向推导把真实名单的失败和偏向合数搭档的数位权重联系起来。有限部分包括恰好需要两组新增位置的例子和八组真素数占比的严格界。
 
 ### [追加笔记 v1.6](zh-v16.md)
 
