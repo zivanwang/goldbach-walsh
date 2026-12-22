@@ -1,8 +1,25 @@
 # Exact bit independence on Goldbach pairs
 
-[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读](#中文导读)
+[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh.md)
 
-**Unrefereed research, version 1.0, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+**Unrefereed research, version 1.1, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+
+## Update · v1.1 · Isolated failures and reverse implications
+
+[Local failures and a density-one construction](isolation.md) · [Reverse implications and the face criterion](reverse.md) · [Integer separators](separators.json)
+
+At 24,476 the full prime support fails pairwise uniformity while the eight even neighbors on each side admit it. At 268,904 it fails three-wise uniformity despite realizing **all 512,512 six-position assignments**. The latter integer passes the two-wise test. Neither contradicts the official order-two problem starting at $2^{20}$.
+
+The notes also give a general face-hitting test for exact weights, a reverse route from singleton probes to bounds for quadratic sums, and a construction prescribing isolated failures after removing a relative-density-zero subset of the primes. The infinite construction changes the set of primes. The full-prime propagation question for sufficiently large integers remains open. These are local derivations, unrefereed and offered for checking.
+
+Run from the repository root with NumPy installed.
+
+```sh
+python -B check_isolation.py
+python -B check_reverse.py
+```
+
+The linked PDF, example site and standalone ZIP are the original **v1.0**. For the v1.1 additions use the files in this repository or [download the v1.1 source tree](https://github.com/zivanwang/goldbach-walsh/archive/refs/tags/v1.1.zip).
 
 ## The question
 
@@ -40,6 +57,12 @@ To run the interactive example locally, open [index.html](index.html) in a brows
 把偶数拆成两枚素数，在规定范围内的所有拆法中调整抽样概率。我们研究能否让第一枚素数去掉最低位后的任意指定若干位，都像独立抛硬币那样公平。
 
 研究笔记给出了允许例外的一般论证，独立阶数预先固定，权重接近等权，还可以任意删去一定比例的点。最容易复用的是第 2 页的凸分离引理和第 6 页的奇偶偏差等式。第 8 页给出有限验证的整数判据。论文仍需独立复核，尚未证明对所有偶数成立。
+
+### [追加笔记 v1.1](zh.md)
+
+[孤立失败与删减素数的构造](isolation.md)给出了两个真实偶数的严格证书。我们还证明，在允许删除相对密度为零的一批素数后，可以制造任意预先指定的有限阶数失败图案，并让两旁很长的区间全部通过。这说明整体密度和几乎处处结论不足以排除孤立例外。完整素数集上充分大的情形仍待解决。
+
+[反向推导](reverse.md)给出从覆盖性推出精确配权的一般条件，以及从单目标探针计数推到矩阵条件和其他命题的证明。全部六位组合都能出现，仍可能无法实现三位独立。本文档为研究记录，尚未独立同行复核。
 
 ## Reuse and attribution
 
