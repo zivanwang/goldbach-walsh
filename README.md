@@ -1,8 +1,24 @@
 # Exact bit independence on Goldbach pairs
 
-[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v112.md)
+[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v113.md)
 
-**Unrefereed research, version 1.12, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+**Unrefereed research, version 1.13, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+
+## Update · v1.13 · Can one extra point restore fairness?
+
+[中文导读](zh-v113.md) · [All additions at 24,866](additions.md) · [Higher independence and a single repair](one-triple.md) · [The full 12-bit window](window12.md) · [Download v1.13](https://github.com/zivanwang/goldbach-walsh/archive/refs/tags/v1.13.zip)
+
+At 24,866 exactly 435 of 891 fresh prime labels can individually restore pairwise uniformity on an enlarged support. The only other minimal successes are the pairs {5521, 6329} and {6203, 6329}. A general sufficient condition on an inverse matrix explains how higher independence can force the presence of a single useful point. In this example every three-wise uniform law on the allowed prime labels gives at least 15.30977% mass to useful points, with the sharp value certified.
+
+Across all 8,192 even centers of this bit width the least radii for the combined symmetric test are 0, 2, 4 and 6 with counts 5,600, 2,175, 407 and 10. Displaced pairs can preserve the center in expectation. They do not give a prime complement there. These finite results are below the GN04 cutoff.
+
+~~~sh
+python -B check_additions.py
+python -B check_probes.py
+python -B check_window12.py
+~~~
+
+Use Python 3.10+ with assertions enabled. Keep the source directory intact. The last script requires NumPy. For a short check of the general criterion and two highlighted triples, use **python -B check_probes.py --quick**.
 
 ## Update · v1.12 · Every one of 78 equations matters
 
@@ -227,6 +243,10 @@ To run the interactive example locally, open [index.html](index.html) in a brows
 把偶数拆成两枚素数，在规定范围内的所有拆法中调整抽样概率。我们研究能否让第一枚素数去掉最低位后的任意指定若干位，都像独立抛硬币那样公平。
 
 研究笔记给出了允许例外的一般论证，独立阶数预先固定，权重接近等权，还可以任意删去一定比例的点。最容易复用的是第 2 页的凸分离引理和第 6 页的奇偶偏差等式。第 8 页给出有限验证的整数判据。论文仍需独立复核，尚未证明对所有偶数成立。
+
+### [追加笔记 v1.13](zh-v113.md)
+
+[只借一个起点，够不够？](zh-v113.md) 24,866 有 435 种单点修复和两种最小配对。另有任意阶的充分判据、三位独立强制命中的精确概率、误差临界值及全部 8,192 个偶数的对称偏移实验。
 
 ### [追加笔记 v1.12](zh-v112.md)
 
