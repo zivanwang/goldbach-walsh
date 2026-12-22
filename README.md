@@ -1,8 +1,25 @@
 # Exact bit independence on Goldbach pairs
 
-[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh.md)
+[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v12.md)
 
-**Unrefereed research, version 1.1, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+**Unrefereed research, version 1.2, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+
+## Update · v1.2 · When every equation matters
+
+[Constructions and classification](critical.md) · [Exact optima for prime pairs](extrema.md) · [中文导读](zh-v12.md) · [Download v1.2](https://github.com/zivanwang/goldbach-walsh/archive/refs/tags/v1.2.zip)
+
+On 13 signs, keep the words with 4, 7 or 10 positive signs. **Any 376 of the 377 low-order Walsh moments can simultaneously vanish.** All 377 cannot. The optimal largest absolute moment is exactly $1/559$. We give an infinite cubic family, classify symmetric examples at order two, and transfer the obstruction to higher orders and to filtered prime-pair rows.
+
+Six unfiltered 16-bit prime-pair rows exhibit a weaker conflict. Every 15-bit projection admits a three-wise uniform law, yet the full row fails. At 268,904 the optimal distribution is unique and uses 672 of 1,306 words. The checks recover its weights and a matching lower bound with exact integer arithmetic.
+
+~~~sh
+python -B check_critical.py
+python -B check_quadratic.py
+python -B check_extrema.py
+python -B check_subsets.py
+~~~
+
+The first two checks use the Python 3.10+ standard library. The last two also require NumPy. Run from this source tree with assertions enabled.
 
 ## Update · v1.1 · Isolated failures and reverse implications
 
@@ -57,6 +74,10 @@ To run the interactive example locally, open [index.html](index.html) in a brows
 把偶数拆成两枚素数，在规定范围内的所有拆法中调整抽样概率。我们研究能否让第一枚素数去掉最低位后的任意指定若干位，都像独立抛硬币那样公平。
 
 研究笔记给出了允许例外的一般论证，独立阶数预先固定，权重接近等权，还可以任意删去一定比例的点。最容易复用的是第 2 页的凸分离引理和第 6 页的奇偶偏差等式。第 8 页给出有限验证的整数判据。论文仍需独立复核，尚未证明对所有偶数成立。
+
+### [追加笔记 v1.2](zh-v12.md)
+
+13 位的 377 条一至三阶等式，随便划掉一条都有解，全部保留就无解。我们给出一般构造和二阶对称情形的完整分类。在六个真实偶数上，任意遮住一位都能达到三位独立，但完整的 16 位无法同时满足。详见[中文说明与复算步骤](zh-v12.md)。
 
 ### [追加笔记 v1.1](zh.md)
 
