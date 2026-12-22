@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exact bit independence on Goldbach pairs · Prime Pairs</title>
+<meta name="description" content="A research note on exact low-order bit independence among prime pairs, with proofs, a deletion bound, a worked example and Python verification.">
+<meta name="citation_title" content="Exact bit independence on Goldbach pairs">
+<meta name="citation_publication_date" content="2026/12/22">
+<meta name="citation_language" content="en">
+<link href="screen.css" rel="stylesheet"></head><body><header><nav><a class="logo" href="./">Prime Pairs</a><div><a href="proof.html">Proof</a><a href="index.html#verify">Reproduce</a><a href="index.html#zh" lang="zh">中文导读</a></div></nav></header>
+<main>
+<div class="mast"><div><div class="meta">Number theory &nbsp; / &nbsp; Research note 01</div>
+<h1>Exact bit independence on Goldbach pairs</h1>
+<p class="lead">Pick a prime <i>p</i> with <i>n − p</i> also prime. Can a slight change in the odds make any three bits of <i>(p − 1)/2</i> behave like fair, independent coins?</p>
+<div class="actions"><a href="proof.html">Read the proof</a><a href="goldbach-pairs-v1.pdf">PDF · 8 pages</a></div>
+<small>22 December 2026 · AI-assisted · Not peer reviewed</small>
+</div>
+<figure><h2>One integer, 4,239 prime pairs</h2>
+<label>Bit A<select id="pick-0"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option selected>15</option><option>16</option><option>17</option></select></label><label>Bit B<select id="pick-1"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option selected>16</option><option>17</option></select></label><label>Bit C<select id="pick-2"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option selected>17</option></select></label>
+<div class="row thead"><span>ABC</span><span>│ 12.5% target</span><span>Hits</span><span>Share</span></div>
+<div id="plot" aria-live="polite"><noscript>Enable JavaScript to compare bit frequencies. The full proof and the verification files work without it.</noscript></div>
+<figcaption>For <i>n</i> = 1,048,576, choose three distinct positions of <i>x</i> = (<i>p</i> − 1)/2, starting at bit 0. The bars show equal sampling of all pairs with <i>p</i> below 524,288. The line marks the exact share after reweighting, certified for all 816 triples.</figcaption>
+</figure></div>
+<section class="section"><h2>The result</h2><div class="txt"><p>Fix an order <i>t</i>, a tolerance 0 &lt; ε &lt; 1 and an arbitrary exponent <i>A</i> &gt; 0. In each sufficiently large interval [<i>X</i>, 2<i>X</i>) with <i>X</i> a power of two, the claim holds outside O<sub>A,t,ε</sub>(<i>X</i> / log<sup>A</sup> <i>X</i>) even integers.</p>
+<p>Keep the pairs with 3 ≤ <i>p</i> &lt; <i>X</i>/2. You may remove any fraction up to the following bound.</p>
+<p class="eq">δ = ε² / (16 · 9<sup>t</sup>)</p>
+<p>On the surviving pairs, rational weights within a relative ε of equal weights can make every choice of at most <i>t</i> bits exactly uniform. This says nothing about the absence of isolated exceptions.</p>
+<a href="proof.html#lemma">Use the reweighting lemma</a></div></section>
+<section class="section"><h2>From bits to sums</h2><div class="txt"><p>Three-wise uniformity at nearby target sums forces many distinct prime pairs. For the associated random-subset problem, the worst parity bias comes from a single target. This also guarantees a small witness for every parity pattern and controls concentration for real weights.</p><a href="proof.html#chain">Read the chain of implications</a></div></section>
+<section class="section" id="verify"><h2>Reproduce the checks</h2><div class="txt"><p>The standalone Python program screens candidate weights numerically, then checks integer inequalities. It tests five finite instances, including all 988 moment equations at order three for the example above. It does not verify the asymptotic theorem or its deletion bound.</p>
+<p>Install NumPy and run <code>python -B check_pairs.py</code> with assertions enabled. The program builds its own prime table. No accounts or web requests are needed.</p>
+<div class="actions"><a download href="check_pairs.py">Python source</a><a download href="prime-pairs-v1.zip">Download the note and code</a></div></div></section>
+<section class="section" id="zh" lang="zh-CN"><h2>中文导读</h2><div class="txt zh"><p>把一个偶数拆成两枚素数，再从所有符合范围的拆法中抽取一组。第一枚素数的最低位总是 1。去掉这一位后，其他位能否像独立抛硬币那样公平？</p>
+<p>对预先固定的阶数，我们推导了一个允许例外的一般结论。即使有人有意删去固定比例的拆法，仍可在剩下的每一组上分配接近等权的正有理概率，使任意指定的至多这么多位精确联合均匀。以两位独立为例，允许删去最多 1/5,184，概率可以控制在平均值的 0.5 至 1.5 倍。</p>
+<p>页面上方可切换三个位，比较 4,239 组真实素数对的等权频率与重新配权的目标值。英文稿第 2 页是可复用的引理，第 3 至 5 页处理素数分布，第 6 至 7 页说明如何由三位独立推出三个相关结论，第 8 页给出有限证书的验收方法。</p>
+<p>这份笔记由人提出研究方向，OpenAI Codex 参与推导、编写与复核。尚未经过独立同行评审。证明允许例外，不能据此宣称已解决强哥德巴赫猜想或活动整题。</p></div></section>
+<section class="section"><h2>Citation and reuse</h2><div class="txt"><p><cite>Exact bit independence on Goldbach pairs</cite>. Prime Pairs, research note 01, v1.0, 22 December 2026. <a href="proof.html#sources">Sources and context</a>.</p><p>You may reuse and adapt this note and its accompanying code with attribution to the title and version. Please identify changes and retain the scope of the claims.</p></div></section>
+</main><script src="pairs.js"></script><script src="chart.js"></script><footer>Version 1.0 · 22 December 2026 · Unrefereed research note<br>Developed and drafted with OpenAI Codex in a human-directed project. Independent scrutiny is welcome. No claim of priority or resolution of the binary Goldbach conjecture is made.</footer></body></html>

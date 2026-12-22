@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proof · Exact bit independence on Goldbach pairs · Prime Pairs</title>
+<meta name="description" content="A research note on exact low-order bit independence among prime pairs, with proofs, a deletion bound, a worked example and Python verification.">
+<meta name="citation_title" content="Exact bit independence on Goldbach pairs">
+<meta name="citation_publication_date" content="2026/12/22">
+<meta name="citation_language" content="en">
+<link href="screen.css" rel="stylesheet"></head><body><header><nav><a class="logo" href="./">Prime Pairs</a><div><a href="proof.html">Proof</a><a href="index.html#verify">Reproduce</a><a href="index.html#zh" lang="zh">中文导读</a></div></nav></header>
+<main class="paper"><div class="jump"><a href="goldbach-pairs-v1.pdf">PDF</a><a href="#lemma">Lemma</a><a href="#analytic">Analytic input</a><a href="#chain">Applications</a><a href="#sources">Certificates and references</a></div><section id="result"><h1 class="">Exact bit independence on Goldbach pairs</h1>
+<p class="meta">Research note   /   v1.0   /   22 December 2026</p>
+<p class="eq">Can one choose a prime summand of an even integer so that any fixed number of its binary digits look exactly like independent coin flips? For almost all even integers, a small adjustment to uniform sampling suffices, even after adversarial deletions.</p>
+<h3 class="">A robust version of the question</h3>
+<p class="">Fix an integer t ≥ 1, a tolerance 0 &lt; ε &lt; 1 and A &gt; 0. Write X = 2<sup>k</sup>, L = log X and b = k − 2. For each even n in [X, 2X), form the following set of b-bit words, padded on the left with zeros.</p>
+<p class="eq">P(n) = {0 ≤ x &lt; 2<sup>b</sup> : 2x + 1 and n − (2x + 1) are both prime}.</p>
+<p class="">These words encode a first prime strictly below X/2. The least significant bit of the prime itself is always one. The bits being randomized are those of x.</p>
+<h3 class="">Theorem 1</h3>
+<p class="">For all sufficiently large k, all but O<sub>A,t,ε</sub>(X / L<sup>A</sup>) even n in the interval have the following property. Write M = |P(n)|. Then M &gt; 0. Delete any subset of P(n) of size at most δM, where</p>
+<p class="eq">δ = ε² / (16 · 9<sup>t</sup>).</p>
+<p class="">On the remaining set R there are rational probabilities λ<sub>x</sub> such that</p>
+<p class="eq">(1 − ε) / |R| &lt; λ<sub>x</sub> &lt; (1 + ε) / |R|    for every x in R.</p>
+<p class="">For each choice of j distinct positions, 1 ≤ j ≤ t, every one of the 2<sup>j</sup> assignments has probability exactly 2<sup>−j</sup>. The exceptional set is chosen before the deletion. The probabilities may depend on the deletion.</p>
+<p class="eq">For t = 2 and ε = 1/2, one may remove any one part in 5,184 of the available pairs. Exact pairwise uniformity then holds with each remaining probability between half and one and a half times its equal share.</p>
+<h3 class="">Scope</h3>
+<p class="">The constants are ineffective. The theorem neither controls every even integer nor allows t to grow freely with k. Computational examples below are separate certificates for individual integers.</p>
+<p class="summary">Developed and drafted with OpenAI Codex in a human-directed project. This is an unrefereed proof for independent checking. No priority claim is made.</p>
+</section><section id="lemma"><h2 class="">A reusable reweighting lemma</h2>
+<p class="meta">Boolean analysis   /   support preserved</p>
+<p class="">Let U denote uniform measure on the b-cube. For a bit set S write χ<sub>S</sub>(x) = (−1)<sup>∑<sub>j∈S</sub> bit<sub>j</sub>(x)</sup>. Degree at most t means a real linear combination of these signs for |S| ≤ t, including the constant. Write E<sub>H</sub> for uniform averaging on a nonempty set H.</p>
+<h3 class="">Lemma 2</h3>
+<p class="">Suppose a sequence of nonempty sets P in growing cubes satisfies the following estimates uniformly for all degree-at-most-t polynomials f normalized by E<sub>U</sub> f² = 1.</p>
+<p class="eq">E<sub>P</sub> f = E<sub>U</sub> f + o(1),    E<sub>P</sub> f² = 1 + o(1),    E<sub>P</sub> f⁴ ≤ 9<sup>t</sup> + o(1).</p>
+<p class="">Then for all sufficiently large cubes the deletion and weighting conclusion of Theorem 1 holds on P.</p>
+<h3 class="">Proof</h3>
+<p class="">Interpolation gives E<sub>P</sub>|f| ≥ (E<sub>P</sub> f²)<sup>3/2</sup> / (E<sub>P</sub> f⁴)<sup>1/2</sup> ≥ 3<sup>−t</sup> − o(1). Delete a fraction d ≤ δ and let R be the survivors. Cauchy–Schwarz bounds the lost absolute first moment, in the original normalization, by √d (1 + o(1)). Since |E<sub>U</sub> f| ≤ 1,</p>
+<p class="eq">(1 − d) |E<sub>R</sub> f − E<sub>U</sub> f| ≤ d + √d + o(1),</p>
+<p class="eq">(1 − d) E<sub>R</sub>|f| ≥ 3<sup>−t</sup> − √d − o(1).</p>
+<p class="">The first bound is at most ε 3<sup>−t</sup>/2 + o(1), and ε times the second lower bound is at least 3ε 3<sup>−t</sup>/4 − o(1). Thus |E<sub>R</sub> f − E<sub>U</sub> f| &lt; ε E<sub>R</sub>|f| for every nonzero f of degree at most t.</p>
+<p class="">Let the vector v list all the characters of degree at most t. The desired shift E<sub>U</sub>v − E<sub>R</sub>v lies inside the convex set of shifts E<sub>R</sub>[u(x)v(x)] with |u(x)| ≤ ε. Indeed its projection in every nonzero direction lies strictly below the support function ε E<sub>R</sub>|f|. Compactness of the unit sphere permits a slightly smaller ε. Taking λ<sub>x</sub> = (1 + u(x))/|R| matches all moments, including total mass. The equations are rational, so rational solutions are dense in the affine solution space. Strict bounds persist under a small perturbation. Expanding bit-pattern indicators in characters finishes the proof.</p>
+<p class="summary">The fourth moment on U obeys Bonami’s bound E<sub>U</sub> f⁴ ≤ 9<sup>t</sup>(E<sub>U</sub> f²)². To see it, split off one sign σ and write f = g + σh. Induct on the number of bits. With a = E g², c = E h², the three terms E g⁴ + 6E g²h² + E h⁴ are bounded by 9<sup>t</sup>(a² + 2ac + c²/9), since h has degree at most t − 1. Constants give the base case.</p>
+</section><section id="analytic"><h2 class="">Prime weights and the circle method</h2>
+<p class="meta">Analytic input   /   fixed-order moments</p>
+<p class="">Let w(u) = log u for odd primes and zero otherwise. For every S put</p>
+<p class="eq">R<sub>S</sub>(n) = ∑<sub>0≤x&lt;2<sup>b</sup></sub> χ<sub>S</sub>(x) w(2x + 1) w(n − 2x − 1).</p>
+<p class="">For any fixed A, B &gt; 0 we shall obtain, outside O<sub>A,B,t</sub>(X L<sup>−A</sup>) even n in [X, 2X), simultaneous bounds</p>
+<p class="eq">R<sub>∅</sub>(n) ≥ cX,    |R<sub>S</sub>(n)| ≤ X L<sup>−B</sup>    (1 ≤ |S| ≤ 4t).       (1)</p>
+<p class="">Here c &gt; 0 is absolute. We detail the approximation because the uniformity over bit positions matters.</p>
+<h3 class="">The finite Fourier model</h3>
+<p class="">Write e(z) = exp(2πiz), I = [1, X/2] and J = [1, 2X], using integer points. For Q = ⌊L<sup>K</sup>⌋ put</p>
+<p class="eq">ν(u) = ∑<sub>q≤Q</sub> μ(q) φ(q)<sup>−1</sup> ∑<sub>a mod q, (a,q)=1</sub> e(au/q).</p>
+<p class="">For H = I or J, every fixed D &gt; 0 and K sufficiently large in terms of D, the supremum over α of the absolute value of ∑<sub>u∈H</sub> (w(u) − ν(u)) e(αu) is O<sub>D,K</sub>(X L<sup>−D</sup>). This is the polylogarithmic case of [1, Exercise 27]. Here are the details from [1, Propositions 18 and 24].</p>
+<p class="">A von Mangoldt sum larger than X L<sup>−D</sup> forces α within L<sup>K₀</sup>/X of a reduced fraction of denominator at most L<sup>K₀</sup>, for some fixed K₀(D). Take K &gt; K₀ + D + 3. Outside the arcs of radius L<sup>K</sup>/X around fractions of denominator at most Q, the closest model frequency contributes O(X/L<sup>K</sup>). The remaining frequencies contribute O(Q³) in total by spacing at least Q<sup>−2</sup> and coefficient sum at most Q.</p>
+<p class="">Inside such an arc, write α = a/q + β. Proposition 24, with saving parameter D + 2K + 4, gives the main term μ(q)/φ(q) times the integral of e(βu) over H. The matching model frequency −a/q gives the discrete sum with the same coefficient. The difference costs O(1 + X|β|), and all other frequencies cost O(Q³). Removing 2 and the higher prime powers costs O(√X L²).</p>
+<h3 class="">Mean square size</h3>
+<p class="">On either interval, the counting-measure 2-norms of w and ν are O(√X L). For ν the squared norm has off-diagonal part O(Q⁴) by spacing. Its diagonal is at most 2X ∑<sub>q≤Q</sub> 1/φ(q) ≪ X(1 + log Q). For the last estimate, sum q/φ(q) = ∑<sub>d|q</sub> μ(d)²/φ(d) after dividing by q, using convergence of ∑<sub>d</sub> μ(d)²/(dφ(d)).</p>
+</section><section id="cancellation"><h2 class="">Why nonconstant moments cancel</h2>
+<p class="meta">A binary argument   /   proof of (1)</p>
+<p class="">For nonempty S define F<sub>S</sub>(u) to be zero at even u and χ<sub>S</sub>((u−1)/2) at odd u. Set F<sub>∅</sub> = 1. Use subscripts I and J to truncate functions to those intervals. With integer convolution write</p>
+<p class="eq">R<sub>S</sub> = (F<sub>S</sub> w<sub>I</sub>) ∗ w<sub>J</sub>,      T<sub>S</sub> = (F<sub>S</sub> ν<sub>I</sub>) ∗ ν<sub>J</sub>.</p>
+<h3 class="">A uniform error bound</h3>
+<p class="">The sum of the absolute normalized Fourier coefficients of F<sub>S</sub> over a common period is O<sub>t</sub>(L<sup>|S|</sup>). Indeed each sign is a square wave of period m = 2<sup>j+2</sup>. Geometric summation bounds its h-th coefficient by 2/min(h,m−h) for 0 &lt; h &lt; m. Lifting to a common period inserts zeros, and multiplication convolves the coefficients. The odd indicator has coefficient norm one.</p>
+<p class="">Expand the difference of convolutions in two terms, each with one factor w − ν. The Fourier supremum of that difference factor is bounded as on the preceding page, losing at most the coefficient norm of F<sub>S</sub> if present, by frequency translation. Use the 2-norm on the other factor. Parseval gives</p>
+<p class="eq">∑<sub>n∈ℤ</sub> |R<sub>S</sub>(n) − T<sub>S</sub>(n)|² ≪ X³ L<sup>2+2|S|−2D</sup>.</p>
+<p class="">There are O<sub>t</sub>(L<sup>4t</sup>) sets of size at most 4t. Take 2D &gt; A + 2B + 12t + 4. The union of rows with any error above X L<sup>−B</sup>/2 has size O(X L<sup>−A</sup>).</p>
+<h3 class="">A vanishing main term for every nonempty S</h3>
+<p class="">For n in our interval and u in I we always have n−u in J. Expand both model factors. Up to a phase, the inner sum for any two reduced frequencies is</p>
+<p class="eq">∑<sub>0≤x&lt;2<sup>b</sup></sub> χ<sub>S</sub>(x) e(θx) = ∏<sub>0≤j&lt;b</sub> (1 + s<sub>j</sub> e(2<sup>j</sup>θ)),</p>
+<p class="">where θ = 2(a/q − a′/q′) and s<sub>j</sub> is −1 on S and +1 elsewhere. Both denominators are squarefree whenever the coefficients are nonzero. Thus the reduced denominator h of θ is odd and at most Q². For h = 1 the sum is zero.</p>
+<p class="">For h &gt; 1, split the plus signs into at most |S|+1 consecutive runs. A run starting at j of length r contributes a geometric sum of 2<sup>r</sup> terms at frequency 2<sup>j</sup>θ. Its absolute value is at most h since that frequency is at least 1/h from an integer. Each minus sign costs at most 2. Hence</p>
+<p class="eq">|T<sub>S</sub>(n)| ≤ Q² 2<sup>|S|</sup> (Q²)<sup>|S|+1</sup> = o(X L<sup>−B</sup>).</p>
+<p class="summary">This argument is insensitive to the positions of the chosen bits, including the highest and lowest positions. Only their number enters the loss.</p>
+</section><section id="transfer"><h2 class="">Passing to equal base weights</h2>
+<p class="meta">Analytic conclusion   /   proof of Theorem 1</p>
+<h3 class="">The constant moment</h3>
+<p class="">For S empty, matching frequencies give</p>
+<p class="eq">T<sub>∅</sub>(n) = (X/2) ∑<sub>q≤Q</sub> μ(q)² c<sub>q</sub>(n) / φ(q)² + O(Q⁴),</p>
+<p class="">where c<sub>q</sub>(n) is the sum of e(an/q) over reduced residues. Spacing bounds each mismatched inner sum by O(Q²). For even n the full series has an Euler product at least</p>
+<p class="eq">s₀ = 2 ∏<sub>p&gt;2</sub> (1 − 1/(p−1)²) &gt; 0.</p>
+<p class="">For p dividing n the local factor is 1 + 1/(p−1), and otherwise it is 1 − 1/(p−1)². For squarefree q use |c<sub>q</sub>(n)| ≤ gcd(q,n). Summing absolute tails over n ≤ 2X gives at most</p>
+<p class="eq">2X ∑<sub>q&gt;Q</sub> μ(q)² τ(q) / φ(q)² ≪ X / √Q.</p>
+<p class="">Indeed the sum of gcd(q,n) is at most 2X τ(q), where τ counts divisors, and multiplying the summand by √q still gives a convergent Euler product. Choose K &gt; 2A + 4 as well as meeting the earlier requirements. Outside O(X L<sup>−A</sup>) rows the tail is at most s₀/2. This proves (1) with c = s₀/8.</p>
+<h3 class="">Uniformity for all test polynomials</h3>
+<p class="">On a good row let μ<sub>n</sub> be the probability measure proportional to the products of prime logarithms. A polynomial f as in Lemma 2 has coefficient 1-norm at most O<sub>t</sub>(L<sup>t/2</sup>) by orthogonality and Cauchy–Schwarz. This also bounds its supremum. Products of characters correspond to symmetric differences. By (1), for j = 1, 2, 4 and B &gt; 2t + 2,</p>
+<p class="eq">|E<sub>μₙ</sub> f<sup>j</sup> − E<sub>U</sub> f<sup>j</sup>| ≪ L<sup>jt/2−B</sup> = o(1).</p>
+<p class="">Bonami’s bound on page 2 controls the fourth moment. To pass to uniform measure on P(n), note that M ≫ X/L² by (1). Discard temporarily the words with 2x+1 below X/L<sup>2t+4</sup>. Their fraction is O(L<sup>−2t−2</sup>) under either measure. Even multiplied by the fourth power of the supremum their contribution is o(1).</p>
+<p class="">On the rest, both logarithms are L + O<sub>t</sub>(log L), since the second prime exceeds X/2. The two normalized measures have ratio 1 + o(1) uniformly there. Bounded absolute moments up to order four give the same estimates up to o(1) for uniform sampling. All errors are uniform in the normalized f and the good rows. Lemma 2 now proves the theorem.</p>
+</section><section id="chain"><h2 class="">A chain of implications</h2>
+<p class="meta">Application   /   parity patterns and concentration</p>
+<p class="">For even n ≥ 65,536 put k = ⌊log₂ n⌋, E = {n + 2i : 0 ≤ i &lt; k} and let P be the primes in [3,n). For m in E let r(m) count p &lt; q in P with p + q = m, and let r be the minimum of these counts. Select a uniform subset of P. Let Y<sub>m</sub> be the parity of the number of selected pairs with sum m. Each Y<sub>m</sub> is a sum of products of two membership bits over the two-element field.</p>
+<h3 class="">The worst parity bias is attained at a singleton</h3>
+<p class="eq">max<sub>∅≠S⊆E</sub> |E (−1)<sup>∑<sub>m∈S</sub> Yₘ</sup>| = 2<sup>−r</sup>.</p>
+<p class="">Let M = max S. Order its pairs by increasing p<sub>j</sub>, writing q<sub>j</sub> = M − p<sub>j</sub>. All q<sub>j</sub> exceed M/2, so no two interact. Condition on all bits except those at these q<sub>j</sub>. The parity is affine in the remaining bits. The coefficient of each is the bit at p<sub>j</sub> plus a sum of bits at smaller vertices, modulo two. After fixing nonlisted vertices, exactly one assignment to the p<sub>j</sub> makes every coefficient zero. Averaging gives bias at most 2<sup>−r(M)</sup>, with equality for S = {M}. This proof works for any finite set of integer vertices.</p>
+<h3 class="">Every pattern has a small witness when r ≥ k</h3>
+<p class="">Fourier inversion gives every target y probability at least 2<sup>−k</sup>(1 − (2<sup>k</sup>−1)2<sup>−k</sup>) = 2<sup>−2k</sup>. Choose a smallest realizing set and vary just its membership bits. Over the two-element field the product of all factors 1 + y<sub>m</sub> + Y<sub>m</sub> has degree at most 2k. It is one only at the all-one assignment. If the set had more than 2k members, each monomial would miss a variable and hence sum to zero in the field over the cube. This contradicts the single hit.</p>
+<h3 class="">Real weights</h3>
+<p class="">Use independent fair signs σ<sub>p</sub> on P and real weights w<sub>m</sub> not all zero. Sum w<sub>p+q</sub>σ<sub>p</sub>σ<sub>q</sub> over p &lt; q with sums in E. Take M to be the largest label with nonzero weight and put g = r(M). In the same triangular exposure, the j-th coefficient equals w<sub>M</sub>σ<sub>pⱼ</sub> plus earlier terms. Its conditional probability of being nonzero is at least 1/2. Mark one successful sign at each step. These marks are independent fair trials, so the number J of nonzero coefficients dominates Bin(g,1/2).</p>
+<p class="">With these coefficients fixed, absorb their signs. Subsets assigned the positive sign and giving a fixed value form an antichain. Counting their intersections with a random maximal chain bounds the atom by b<sub>J</sub> = 2<sup>−J</sup> binom(J,⌊J/2⌋). This is nonincreasing. Its average under Bin(g,1/2) is binom(2g+1,g)/4<sup>g</sup>, below 1/4 for g ≥ 20. Indeed, a walk with each step skipped half the time and otherwise ±1 lands at 0 or 1 with exactly this probability. Each step has the law of two fair signs added and divided by two.</p>
+</section><section id="bits"><h2 class="">From three bits to many pairs</h2>
+<p class="meta">Application   /   what remains open</p>
+<h3 class="">A single local hypothesis</h3>
+<p class="">Suppose that for every m in E there is a three-wise uniform distribution on P(m), formed at m’s own dyadic scale. The first prime p = 2x+1 then satisfies p &lt; m/2. Put b = ⌊log₂ m⌋ − 2 ≥ k − 2. Conditional on the highest bit, the remaining b − 1 bits are pairwise uniform.</p>
+<p class="">For d pairwise uniform signs the mass of an individual word is at most 1/(d+1). Append a constant coordinate to form v. Then E vv<sup>T</sup> is the identity, so E (v(z)<sup>T</sup>v(x))² = d+1 while the word z contributes its mass times (d+1)². The conditional argument thus bounds each original mass by 1/(2b).</p>
+<p class="">With probability 3/4 the highest two bits are not both zero. Then p ≥ 2<sup>b−1</sup> + 1 &gt; 2(k−1), ensuring m − p &lt; n. Distinct such words yield distinct strict pairs, even when a target crosses a dyadic boundary. Hence</p>
+<p class="eq">r(m) ≥ ⌈3b/2⌉ ≥ max(k,20).</p>
+<p class="eq">Three-wise uniformity at each target gives the parity bound, all small witnesses and the real concentration estimate on page 6. Each target may use its own distribution.</p>
+<h3 class="">The exceptional set survives this chain</h3>
+<p class="">Apply Theorem 1 with t = 3 and exponent A+2 to the current and the next scale. Each exceptional m can affect at most k starting points n within the current scale. Thus all three consequences hold simultaneously for all but O<sub>A</sub>(X / log<sup>A</sup> X) even starting points.</p>
+<p class="">At t = 2, Theorem 1 gives vanishing first and mixed second sign moments without any extra hypothesis. The bit positions are exactly positions 1 through k−2 of the first prime, numbering from zero. These are the almost-all versions of the bit moment constraints.</p>
+<h3 class="">Where a further implication would matter</h3>
+<p class="">The parity bound 2<sup>−k</sup> is equivalent to r ≥ k, already requiring at least k strict Goldbach representations of n itself. Counting a small exceptional set does not rule out a single missing sum. A genuine propagation theorem, forcing one bad row to produce sufficiently many others, could change that conclusion. No such propagation is proved here.</p>
+<p class="summary">Problem crosswalk for the Goldbach project at goldbach.tech. The local names are GN04 bit-moment-hull, GN14 parity-bias, GN12 quadratic-induced-parity and GN14 weighted-small-ball. The arguments concern the mathematical statements described here. They are not submissions or claims of credit.</p>
+</section><section id="sources"><h2 class="">Finite certificates and sources</h2>
+<p class="meta">Reproduction   /   independent checks invited</p>
+<h3 class="">Individual rows</h3>
+<p class="">The accompanying Python program checks strict positivity and exact t-wise uniformity for specific n. This check does not assert the deletion margin of Theorem 1 at those n. Put the character vectors v(x) of page 2 in the columns of V. Let G = VV<sup>T</sup>, H = 2<sup>36</sup> and let e₀ select the constant character. Search for integer approximations T to HG<sup>−1</sup> and W to a positive weight vector of total MH. Put</p>
+<p class="eq">ρ = ∥GT − HI∥₁,    K = ∥T∥₁,    z = MH e₀ − VW.</p>
+<p class="">Use maximum absolute column sum for matrices. Check ρ &lt; H and (min W)(H−ρ) &gt; K ∥z∥₁ using integers. Then G is invertible, with ∥G<sup>−1</sup>∥₁ ≤ K/(H−ρ) by the geometric series. The following vector is positive, and multiplying it by V gives e₀ exactly.</p>
+<p class="eq">λ = (W + V<sup>T</sup> G<sup>−1</sup> z) / (MH).</p>
+<p class="">For n = 1,048,576 the test for t = 3 uses 4,239 points and 988 equations. A run gave ρ = 1,218,482, K = 385,471,307, ∥z∥₁ = 14,934 and min W = 725,045,774. Different search implementations may propose different matrices. Only the integer inequalities are decisive.</p>
+<h3 class="">Related work and reading</h3>
+<p class=""><a href="https://terrytao.wordpress.com/2015/03/30/254a-notes-8-the-hardy-littlewood-circle-method-and-vinogradovs-theorem/">[1] T. Tao, 254A, Notes 8, The Hardy–Littlewood circle method and Vinogradov’s theorem (2015), Propositions 18, 24 and Exercise 27. This is the analytic input. </a></p>
+<p class=""><a href="https://www.cs.cmu.edu/~odonnell/papers/Analysis-of-Boolean-Functions-by-Ryan-ODonnell.pdf#page=252">[2] R. O’Donnell, Analysis of Boolean Functions, Chapter 9. The fourth-moment inequality used here is Bonami’s lemma.</a></p>
+<p class=""><a href="https://arxiv.org/abs/1105.3895">[3] J. Bourgain, Prescribing the binary digits of primes, arXiv 1105.3895. Its subject is the distribution of single primes with specified digits.</a></p>
+<p class=""><a href="https://arxiv.org/abs/2402.07921">[4] J. Cumberbatch, Digitally Restricted Sets and the Goldbach Conjecture, arXiv 2402.07921. The restriction in that problem is on the target integer.</a></p>
+<p class=""><a href="https://arxiv.org/abs/1806.03569">[5] R. O’Donnell and Y. Zhao, On closeness to k-wise uniformity, arXiv 1806.03569. Total variation closeness alone need not preserve a prescribed set of allowed words.</a></p>
+<p class="summary">This note focuses on retaining every surviving word, with two-sided bounds on each weight. Related work on positive quadrature also merits comparison. The literature check is not exhaustive. The theorem and its applications have not been independently refereed or fully formalized.</p>
+</section></main><footer>Version 1.0 · 22 December 2026 · Unrefereed research note<br>Developed and drafted with OpenAI Codex in a human-directed project. Independent scrutiny is welcome. No claim of priority or resolution of the binary Goldbach conjecture is made.</footer></body></html>
