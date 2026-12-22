@@ -1,8 +1,24 @@
 # Exact bit independence on Goldbach pairs
 
-[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v17.md)
+[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v18.md)
 
-**Unrefereed research, version 1.7, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+**Unrefereed research, version 1.8, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+
+## Update · v1.8 · Factor-count parity and low-order bits
+
+[中文导读](zh-v18.md) · [Finite certificates](switch-tests.md) · [Exact sampler](sample_switch.py) · [Download v1.8](https://github.com/zivanwang/goldbach-walsh/archive/refs/tags/v1.8.zip)
+
+At 24,476 each Liouville sign of the complement permits an exactly pairwise fair law on the bits of the first prime. Restricting to prime complements alone destroys feasibility. For two other centers, 268,904 and 1,048,576, one can independently choose either one or two prime factors on each side of the same equation and still obtain the same fair two-bit observations. The sampler solves and verifies the integer weight equations for all four classes.
+
+The research drafts address [an inverse implication and short neighborhoods](liouville.md), [prescribing a factor with a fixed-center relaxation](fixed.md), [four parity patterns in one or two equations](flips.md), [a linear-phase estimate](fourier.md) and [polynomial thresholds on all the bits](thresholds.md). These arguments need independent review. The inverse observation in [the earlier distribution note](dense.md) now displays the full denominator from the preceding count.
+
+~~~sh
+python -B check_switches.py
+python -B sample_switch.py 268904 8 --seed 7
+python -B sample_switch.py 1048576 8 --seed 7
+~~~
+
+Use Python 3.10+ with NumPy and assertions enabled. The programs check finite statements.
 
 ## Update · v1.7 · A prime and a two-factor allowance
 
@@ -150,6 +166,10 @@ To run the interactive example locally, open [index.html](index.html) in a brows
 把偶数拆成两枚素数，在规定范围内的所有拆法中调整抽样概率。我们研究能否让第一枚素数去掉最低位后的任意指定若干位，都像独立抛硬币那样公平。
 
 研究笔记给出了允许例外的一般论证，独立阶数预先固定，权重接近等权，还可以任意删去一定比例的点。最容易复用的是第 2 页的凸分离引理和第 6 页的奇偶偏差等式。第 8 页给出有限验证的整数判据。论文仍需独立复核，尚未证明对所有偶数成立。
+
+### [追加笔记 v1.8](zh-v18.md)
+
+[素因子奇偶性和低阶二进制信息](zh-v18.md)。同一个偶数上可以独立选择两边的素因子奇偶性，仍让任意两位公平。另一个例子显示，即使两种奇偶性各自都能做到，真素数子集仍可能失败。附整数抽样程序和待复核的渐近论证。
 
 ### [追加笔记 v1.7](zh-v17.md)
 

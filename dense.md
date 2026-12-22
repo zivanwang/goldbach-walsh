@@ -68,7 +68,7 @@ $$
  \ll Z\Delta+v\Delta/\xi .
 $$
 
-Hence $\|v\alpha\|\ll\Delta/\rho^2$, also true for $\xi=0$. When $\Delta\le ZL^{C'}/n$ this contradicts minor status for large enough $H$.
+Absorbing the $Z\Delta$ term gives $\xi\ll v\Delta/(\rho Z)$, hence $\|v\alpha\|\ll\Delta/(\rho^2 Z)$, also true for $\xi=0$. When $\Delta\le ZL^{C'}/n$ this contradicts minor status for large enough $H$.
 
 ### Type I
 
