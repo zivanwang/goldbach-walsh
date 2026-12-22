@@ -1,8 +1,24 @@
 # Exact bit independence on Goldbach pairs
 
-[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v15.md)
+[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v16.md)
 
-**Unrefereed research, version 1.5, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+**Unrefereed research, version 1.6, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+
+## Update · v1.6 · Dense neighbors and an empty negative region
+
+[Count identities](panels.md) · [Block estimates](blocks.md) · [Precision and counterexamples](precision.md) · [中文导读](zh-v16.md) · [Download v1.6](https://github.com/zivanwang/goldbach-walsh/archive/refs/tags/v1.6.zip)
+
+Four grouped counts can detect a central hit. Three groups with positive reference counts recover exact totals. At 268,904 a fixed cubic's negative region contains 209,324 within-panel off-center records but no central hit. At 1,048,576 two arrays of 4,048 integers certify positive rational weights on all 4,239 central pairs for exact order two.
+
+The analytic note gives an argument for simultaneous entry of both prime lists into low-degree negative regions for every sufficiently large center. It uses a local estimate of Matomäki, Radziwiłł and Tao. Even dense tables allow equality in the product test. The general argument awaits independent review.
+
+~~~sh
+python -B check_panels.py
+python -B check_summaries.py --summary-only
+python -B check_summaries.py
+~~~
+
+Use Python 3.10+, NumPy and assertions enabled. The full mode regenerates the [archived totals](summaries.json) from off-center records.
 
 ## Update · v1.5 · What the neighboring rows determine
 
@@ -118,6 +134,10 @@ To run the interactive example locally, open [index.html](index.html) in a brows
 把偶数拆成两枚素数，在规定范围内的所有拆法中调整抽样概率。我们研究能否让第一枚素数去掉最低位后的任意指定若干位，都像独立抛硬币那样公平。
 
 研究笔记给出了允许例外的一般论证，独立阶数预先固定，权重接近等权，还可以任意删去一定比例的点。最容易复用的是第 2 页的凸分离引理和第 6 页的奇偶偏差等式。第 8 页给出有限验证的整数判据。论文仍需独立复核，尚未证明对所有偶数成立。
+
+### [追加笔记 v1.6](zh-v16.md)
+
+[四个数判断中心是否命中](zh-v16.md)。同一片负值区里，两个方向都有大量邻居配对，中心却可能一次都没有。另附一般推导、精度反例和可以只凭汇总数检查的二阶证书。
 
 ### [追加笔记 v1.5](zh-v15.md)
 
