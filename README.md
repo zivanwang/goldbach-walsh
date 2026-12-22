@@ -1,8 +1,23 @@
 # Exact bit independence on Goldbach pairs
 
-[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v14.md)
+[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v15.md)
 
-**Unrefereed research, version 1.4, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+**Unrefereed research, version 1.5, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+
+## Update · v1.5 · What the neighboring rows determine
+
+[Exact reconstruction](diagonal.md) · [Coverage scales and stability](scales.md) · [中文导读](zh-v15.md) · [Download v1.5](https://github.com/zivanwang/goldbach-walsh/archive/refs/tags/v1.5.zip)
+
+Hide the center and reveal a band of neighboring prime-pair records. At 1,048,576 the four shifts $\pm2,\pm4$ force 501 genuine central words, enough for exact order two. At 268,904 radius 26 forces order-three failure, although identifying the whole list needs radius 48. Ten finite tests establish sharp radii in the Boolean observation model.
+
+A separate argument studies recovery of a fixed fraction at typical centers. Allowing unequal distances on opposite sides gives a logarithmic scale, compared with a squared logarithm for equal distances. The bounds reuse the previous window argument and need independent review. Reconstruction alone cannot prove that every target has a representation.
+
+~~~sh
+python -B check_diagonal.py
+python -B check_scales.py
+~~~
+
+Run with Python 3.10+, NumPy and assertions enabled. The scripts check the finite examples and simulations.
 
 ## Update · v1.4 · Can a negative region avoid both neighbors?
 
@@ -103,6 +118,10 @@ To run the interactive example locally, open [index.html](index.html) in a brows
 把偶数拆成两枚素数，在规定范围内的所有拆法中调整抽样概率。我们研究能否让第一枚素数去掉最低位后的任意指定若干位，都像独立抛硬币那样公平。
 
 研究笔记给出了允许例外的一般论证，独立阶数预先固定，权重接近等权，还可以任意删去一定比例的点。最容易复用的是第 2 页的凸分离引理和第 6 页的奇偶偏差等式。第 8 页给出有限验证的整数判据。论文仍需独立复核，尚未证明对所有偶数成立。
+
+### [追加笔记 v1.5](zh-v15.md)
+
+遮住中心整行，只看邻居的数据，判断数位独立可能比找齐名单容易得多。[中文说明](zh-v15.md)介绍十个最小判定半径、两种配对规则的距离差别和抗删除界。
 
 ### [追加笔记 v1.4](zh-v14.md)
 
