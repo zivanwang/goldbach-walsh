@@ -1,8 +1,23 @@
 # Exact bit independence on Goldbach pairs
 
-[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v19.md)
+[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v110.md)
 
-**Unrefereed research, version 1.9, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+**Unrefereed research, version 1.10, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+
+## Update · v1.10 · Adaptive changes and a shared matching
+
+[中文导读](zh-v110.md) · [Sharp finite moves](adaptive.md) · [A common matching, upper sieve and obstructions](sparse.md) · [Two-bit prime pairs and triples](incidences.md) · [Download v1.10](https://github.com/zivanwang/goldbach-walsh/archive/refs/tags/v1.10.zip)
+
+At 67,108,870 a rule moving the first prime by −8, +6 or +10 converts three-factor complements to prime complements. All 11,774 eligible starting words can receive positive rational probabilities, with exact three-bit fairness at both ends. The radius 10 is minimal under the restrictions of at most two changed bits and no move of size 2. Two related optima are 6 and 12.
+
+For many sets on a binary cube we prove a common matching result with a sharp square-root bound on the number of changed bits under a prefix probability bound. An application to almost all even centers in short intervals relies on the prefix estimate in the v1.9 draft, including information about the prime-pair layer itself. The analytic steps need independent review.
+
+~~~sh
+python -B check_adaptive.py --small --integer
+python -B check_adaptive.py --integer
+~~~
+
+Use Python 3.10+ with NumPy and assertions enabled. The second command covers all six finite examples. Omit the integer option for a faster pass.
 
 ## Update · v1.9 · From three prime factors to one
 
@@ -182,6 +197,10 @@ To run the interactive example locally, open [index.html](index.html) in a brows
 把偶数拆成两枚素数，在规定范围内的所有拆法中调整抽样概率。我们研究能否让第一枚素数去掉最低位后的任意指定若干位，都像独立抛硬币那样公平。
 
 研究笔记给出了允许例外的一般论证，独立阶数预先固定，权重接近等权，还可以任意删去一定比例的点。最容易复用的是第 2 页的凸分离引理和第 6 页的奇偶偏差等式。第 8 页给出有限验证的整数判据。论文仍需独立复核，尚未证明对所有偶数成立。
+
+### [追加笔记 v1.10](zh-v110.md)
+
+[按起点选位，怎样把三个素因子变成一个](zh-v110.md)。同一个偶数上有三种达到最短半径的规则，两端都能保持三位独立。另有通用匹配的平方根上界、对应的反例和对几乎所有偶数的条件性应用。
 
 ### [追加笔记 v1.9](zh-v19.md)
 
