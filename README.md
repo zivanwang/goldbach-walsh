@@ -1,8 +1,22 @@
 # Exact bit independence on Goldbach pairs
 
-[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v13.md)
+[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v14.md)
 
-**Unrefereed research, version 1.3, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+**Unrefereed research, version 1.4, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+
+## Update · v1.4 · Can a negative region avoid both neighbors?
+
+[Common first prime](symmetric.md) · [Short windows](windows.md) · [Ten finite cases](radii.md) · [中文导读](zh-v14.md) · [Download v1.4](https://github.com/zivanwang/goldbach-walsh/archive/refs/tags/v1.4.zip)
+
+At 268,904, **every** cubic separator is negative at some first prime that works simultaneously for 268,902 and 268,906. The original cubic takes value $-2243$ at $p=127133$. We certify 20 exact radius thresholds at ten deliberately chosen centers.
+
+The general drafts study true prime pairs in short windows and how to use one common first prime at several nonzero shifts. The latter argument uses a recent quantitative Gowers uniformity preprint. Both need independent review. They leave the unshifted center open.
+
+~~~sh
+python -B check_symmetric.py
+~~~
+
+The verifier uses Python 3.10+ and NumPy with assertions enabled. It checks the finite results only.
 
 ## Update · v1.3 · Every sufficiently large even target with one relaxation
 
@@ -89,6 +103,10 @@ To run the interactive example locally, open [index.html](index.html) in a brows
 把偶数拆成两枚素数，在规定范围内的所有拆法中调整抽样概率。我们研究能否让第一枚素数去掉最低位后的任意指定若干位，都像独立抛硬币那样公平。
 
 研究笔记给出了允许例外的一般论证，独立阶数预先固定，权重接近等权，还可以任意删去一定比例的点。最容易复用的是第 2 页的凸分离引理和第 6 页的奇偶偏差等式。第 8 页给出有限验证的整数判据。论文仍需独立复核，尚未证明对所有偶数成立。
+
+### [追加笔记 v1.4](zh-v14.md)
+
+中心失败时，同一枚第一素数能否在左右两侧同时给出真素数对？[中文说明](zh-v14.md)从 127,133 的具体例子出发，介绍十个样本的整数证书、对称位移和短区间内的结果。中心本身仍待解决。
 
 ### [追加笔记 v1.3](zh-v13.md)
 
