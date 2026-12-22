@@ -1,8 +1,24 @@
 # Exact bit independence on Goldbach pairs
 
-[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v111.md)
+[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v112.md)
 
-**Unrefereed research, version 1.11, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+**Unrefereed research, version 1.12, 22 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+
+## Update · v1.12 · Every one of 78 equations matters
+
+[中文导读](zh-v112.md) · [The full prime row at 24,866](facet.md) · [Trees, coloring and overlap](overlap.md) · [Restricted rows](bands.md) · [Download v1.12](https://github.com/zivanwang/goldbach-walsh/archive/refs/tags/v1.12.zip)
+
+At 24,866 the 136 genuine prime words in the designated window admit a common law for every proper subset of the 78 singleton and pair-product equations, but no law for all 78. One integer inverse gives every single-omission law and the sharp error budget. The optimal maximum absolute moment error is $215858/425948528927$. This center lies below the GN04 cutoff.
+
+The graph tests contrast a star obstruction at 460 with an exact chromatic threshold of four at 24,476. On a separate, deliberately filtered set at 570,570 all 153 equations become indispensable even though the unfiltered row admits exact fairness. The asymptotic extension to selected subsets depends on the earlier prime estimates.
+
+~~~sh
+python -B check_facet.py
+python -B check_graph.py
+python -B check_band.py
+~~~
+
+Use Python 3.10+ with assertions enabled. The first script is self-contained. The last two require NumPy. Keep the scripts and graph.json together.
 
 ## Update · v1.11 · Hidden parities and shorter moves
 
@@ -211,6 +227,10 @@ To run the interactive example locally, open [index.html](index.html) in a brows
 把偶数拆成两枚素数，在规定范围内的所有拆法中调整抽样概率。我们研究能否让第一枚素数去掉最低位后的任意指定若干位，都像独立抛硬币那样公平。
 
 研究笔记给出了允许例外的一般论证，独立阶数预先固定，权重接近等权，还可以任意删去一定比例的点。最容易复用的是第 2 页的凸分离引理和第 6 页的奇偶偏差等式。第 8 页给出有限验证的整数判据。论文仍需独立复核，尚未证明对所有偶数成立。
+
+### [追加笔记 v1.12](zh-v112.md)
+
+[78 条公平条件为何缺一不可](zh-v112.md)。24,866 在规定范围内的全部 136 个起点构成一个完整例子。任意去掉一条就有精确解，全部一起无解。另有树形反例、图着色的精确界和大规模筛选实验。
 
 ### [追加笔记 v1.11](zh-v111.md)
 
