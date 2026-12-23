@@ -1,8 +1,24 @@
 # Exact bit independence on Goldbach pairs
 
-[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v114.md)
+[Read the research note](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/proof.html) · [PDF](goldbach-pairs-v1.pdf) · [Interactive example](https://goldbach-walsh-notes.sweet-egret-1192.chatgpt.site/) · [中文导读及新结果](zh-v115.md)
 
-**Unrefereed research, version 1.14, 23 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+**Unrefereed research, version 1.15, 23 December 2026.** This project was directed by a human and developed with OpenAI Codex, which produced the derivation, text, implementation and checks. Independent verification is welcome. We make no priority claim. The binary Goldbach conjecture remains open.
+
+## Update · v1.15 · Interacting residue tests
+
+[中文导读](zh-v115.md) · [Joint criterion and stability](joint-criterion.md) · [Alternating bits and a 68-bit example](alternating.md) · [The complete 10-bit window](wheel10.md) · [Download v1.15](https://github.com/zivanwang/goldbach-walsh/archive/refs/tags/v1.15.zip)
+
+For the single-point band problem, a fixed squarefree odd product $D$ eventually gives the same minimum added mass as $\gcd(D,3)$. A separate classification on a critical layer locates losses at four distances from an alternating sign vector. The 68-bit example uses a certified prime pair and a deliberately chosen old band.
+
+On the full 10-bit window, 400 of 2,048 genuine prime rows admit exact pairwise uniformity. With all larger proper-divisor tests in place, 301 centers first fail when 3, 5 and 7 are all tested. Among the 1,365 centers coprime to 3, only 7,840 passes. Its 23 extreme laws are given explicitly. These statements concern the distribution on the prescribed first labels. A failed moment test does not disprove Goldbach.
+
+~~~sh
+python -B check_window10.py
+python -B check_joint.py
+python -B check_lift.py
+~~~
+
+Use Python 3.10+ with NumPy and assertions enabled. Keep the source directory intact. No optimization package is needed.
 
 ## Update · v1.14 · When one extra point fails
 
@@ -259,6 +275,10 @@ To run the interactive example locally, open [index.html](index.html) in a brows
 把偶数拆成两枚素数，在规定范围内的所有拆法中调整抽样概率。我们研究能否让第一枚素数去掉最低位后的任意指定若干位，都像独立抛硬币那样公平。
 
 研究笔记给出了允许例外的一般论证，独立阶数预先固定，权重接近等权，还可以任意删去一定比例的点。最容易复用的是第 2 页的凸分离引理和第 6 页的奇偶偏差等式。第 8 页给出有限验证的整数判据。论文仍需独立复核，尚未证明对所有偶数成立。
+
+### [追加笔记 v1.15](zh-v115.md)
+
+[模 3、5、7 什么时候会一起造成障碍？](zh-v115.md) 固定模数组合的大维度判据、交替符号串的临界距离、68 位真实素数对实例，以及 2,048 个偶数的完整检验。
 
 ### [追加笔记 v1.14](zh-v114.md)
 
